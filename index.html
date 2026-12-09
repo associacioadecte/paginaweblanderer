@@ -193,30 +193,6 @@
             z-index: 1;
         }
 
-        .badge-status {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background-color: rgba(255, 214, 10, 0.14);
-            color: var(--accent-yellow);
-            border: 1px solid rgba(255, 214, 10, 0.35);
-            padding: 0.38rem 0.9rem;
-            border-radius: 999px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            margin-bottom: 1.25rem;
-        }
-
-        .badge-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background-color: var(--accent-yellow);
-            box-shadow: 0 0 8px var(--accent-yellow);
-        }
-
         .hero h1 {
             font-size: clamp(2.2rem, 4.5vw, 3.35rem);
             font-weight: 800;
@@ -337,16 +313,6 @@
             text-align: center;
             max-width: 720px;
             margin: 0 auto 3.5rem;
-        }
-
-        .section-kicker {
-            display: inline-block;
-            color: var(--primary);
-            font-weight: 700;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            margin-bottom: 0.5rem;
         }
 
         .section-header h2 {
@@ -471,16 +437,6 @@
             overflow: hidden;
         }
 
-        .edition-card::top {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background-color: var(--primary);
-        }
-
         .edition-top {
             display: flex;
             justify-content: space-between;
@@ -508,6 +464,32 @@
         .edition-card p {
             color: var(--text-muted);
             font-size: 0.96rem;
+        }
+
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+            margin-top: 2rem;
+        }
+
+        .photo-grid figure {
+            margin: 0;
+        }
+
+        .photo-grid img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            border-radius: var(--radius-md);
+        }
+
+        .photo-grid figcaption {
+            margin-top: 0.5rem;
+            font-size: 0.88rem;
+            color: var(--text-muted);
         }
 
         /* =================================================================
@@ -765,7 +747,7 @@
             .nav-links {
                 display: none;
             }
-            .stats-grid, .steps-grid, .history-grid {
+            .stats-grid, .steps-grid, .history-grid, .photo-grid {
                 grid-template-columns: 1fr;
             }
             .cta-banner {
@@ -806,13 +788,9 @@
     <section class="hero">
         <div class="container hero-grid">
             <div>
-                <div class="badge-status">
-                    <span class="badge-dot"></span>
-                    Convocatòria 2027 · Inscripcions obertes
-                </div>
                 <h1>Envia el teu propi experiment a <span>l'estratosfera</span>.</h1>
                 <p class="hero-subtitle">
-                    El <strong>Projecte Aeroespacial Landerer III</strong> obre les portes a tota la ciutadania. Dissenya i construeix una càpsula científica de fins a <strong>350 grams</strong> i fes-la volar més enllà dels 30 quilòmetres d'altitud a bord d'un globus sonda real.
+                    El <strong>Projecte Aeroespacial Landerer III</strong> és obert a tothom per primera vegada. Dissenyeu i construïu una càpsula científica de fins a <strong>350 grams</strong> i la farem volar fins a uns 30 quilòmetres d'altitud penjada d'un globus sonda.
                 </p>
 
                 <div class="hero-actions">
@@ -829,7 +807,7 @@
                 <div class="hero-meta">
                     <span>📅 Llançament: <strong>Dissabte 24 d'abril de 2027</strong></span>
                     <span>📍 Ubicació: <strong>s'anunciarà a l'abril</strong></span>
-                    <span>🎟️ Inscripció: <strong>100 % gratuïta</strong></span>
+                    <span>🎟️ Inscripció: <strong>gratuïta</strong></span>
                 </div>
             </div>
 
@@ -845,10 +823,9 @@
     <section id="projecte" class="section">
         <div class="container">
             <div class="section-header">
-                <span class="section-kicker">Ciència ciutadana i divulgació</span>
-                <h2>Explorar l'espai proper a l'abast de tothom</h2>
+                <h2>Què és el Landerer</h2>
                 <p>
-                    Impulsat per l'Associació per a la Divulgació Espacial i Científica de les Terres de l'Ebre (ADECTE) amb el suport de l'IDECE, el Landerer <strong>no és una competició</strong>, sinó un espai col·laboratiu d'aprenentatge on compta més la curiositat que l'experiència prèvia.
+                    Impulsat per l'Associació per a la Divulgació Espacial i Científica de les Terres de l'Ebre (ADECTE) amb el suport de l'IDECE, el Landerer <strong>no és una competició</strong>: volem que hi aprengui tothom, tingui l'experiència que tingui.
                 </p>
             </div>
 
@@ -886,10 +863,9 @@
     <section id="requisits" class="section specs-band">
         <div class="container">
             <div class="section-header">
-                <span class="section-kicker">Paràmetres de missió</span>
-                <h2>La teva càpsula, les teves regles</h2>
+                <h2>Requisits de la càpsula</h2>
                 <p>
-                    Un format lleuger, segur i estandarditzat perquè puguis centrar-te en el teu experiment: sensors ambientals, càmeres, electrònica, biologia o proves de materials.
+                    Les normes de les bases serveixen perquè el vol sigui segur. Dins la càpsula hi podeu posar el que vulgueu: sensors, càmeres, electrònica, llavors o proves de materials.
                 </p>
             </div>
 
@@ -907,15 +883,15 @@
                 </div>
 
                 <div class="stat-box">
-                    <span class="stat-number">-60 °C</span>
+                    <span class="stat-number">−60 °C</span>
                     <span class="stat-label">Condicions extremes</span>
-                    <p class="stat-desc">Temperatures estratosfèriques i baixa pressió que posaran a prova el disseny.</p>
+                    <p class="stat-desc">A l'estratosfera fa molt fred i la pressió és molt baixa: cal aïllar bé la càpsula.</p>
                 </div>
 
                 <div class="stat-box">
-                    <span class="stat-number">100 %</span>
-                    <span class="stat-label">Ciència oberta</span>
-                    <p class="stat-desc">Dades i imatges compartides lliurement amb autoria per a cada equip.</p>
+                    <span class="stat-number">~30 km</span>
+                    <span class="stat-label">Altitud prevista</span>
+                    <p class="stat-desc">Fins on arriba el globus abans de rebentar. Després, la cordada baixa amb paracaigudes.</p>
                 </div>
             </div>
         </div>
@@ -927,10 +903,9 @@
     <section id="trajectoria" class="section">
         <div class="container">
             <div class="section-header">
-                <span class="section-kicker">Experiència contrastada</span>
-                <h2>Dues edicions conquerint l'estratosfera</h2>
+                <h2>Edicions anteriors</h2>
                 <p>
-                    El Landerer III consolida una trajectòria d'èxit que ja ha permès a desenes d'estudiants de les Terres de l'Ebre enlairar i recuperar els seus propis experiments.
+                    En les dues primeres edicions hi han participat desenes d'estudiants de les Terres de l'Ebre, que han enviat i recuperat els seus propis experiments.
                 </p>
             </div>
 
@@ -941,7 +916,7 @@
                         <span class="altitude-pill">27 km d'altitud</span>
                     </div>
                     <p>
-                        El vol inaugural del projecte. Va permetre provar el projecte i l'organització del tren de vol, demostrant que l'experimentació estratosfèrica feta des del territori és plenament viable. Va ser l'inici d'ADECTE.
+                        Primer vol del projecte, l'any 2025. Ens va servir per provar l'organització i el tren de vol, i va demostrar que es podia fer des del territori. D'aquí va néixer ADECTE.
                     </p>
                 </article>
 
@@ -951,9 +926,24 @@
                         <span class="altitude-pill">30 km d'altitud</span>
                     </div>
                     <p>
-                        Llançat l'abril de 2026 des de Quinto (Zaragoza) amb la participació de quatre instituts de les Terres de l'Ebre. Un èxit rotund de recuperació i enregistrament de dades ambientals i imatges des de l'estratosfera.
+                        Llançat l'abril de 2026 des de Quinto (Zaragoza) amb la participació de quatre instituts de les Terres de l'Ebre. La recuperació va anar bé i en vam treure dades ambientals i imatges de l'estratosfera.
                     </p>
                 </article>
+            </div>
+
+            <div class="photo-grid">
+                <figure>
+                    <img src="fotos/landerer-ii-inflat.jpg" alt="Inflat del globus sonda dins d'un pavelló abans del llançament del Landerer II" width="1200" height="674" loading="lazy">
+                    <figcaption>Inflant el globus al pavelló.</figcaption>
+                </figure>
+                <figure>
+                    <img src="fotos/landerer-ii-capsula.jpg" alt="Participants revisant una càpsula de porexpan abans de penjar-la a la cordada" width="1200" height="674" loading="lazy">
+                    <figcaption>Últimes comprovacions d'una càpsula abans de penjar-la.</figcaption>
+                </figure>
+                <figure>
+                    <img src="fotos/landerer-ii-vol.jpg" alt="El globus i la cordada vistos des de la càmera d'una càpsula, per sobre dels núvols" width="640" height="480" loading="lazy">
+                    <figcaption>El globus vist des d'una càpsula, ja per sobre dels núvols.</figcaption>
+                </figure>
             </div>
         </div>
     </section>
@@ -964,7 +954,6 @@
     <section id="calendari" class="section timeline-section">
         <div class="container">
             <div class="section-header">
-                <span class="section-kicker">Full de ruta 2027</span>
                 <h2>Com participar-hi?</h2>
             </div>
 
@@ -1006,7 +995,6 @@
     <section id="faq" class="section">
         <div class="container">
             <div class="section-header">
-                <span class="section-kicker">Dubtes habituals</span>
                 <h2>Preguntes freqüents</h2>
             </div>
 
@@ -1019,7 +1007,7 @@
                 <details class="faq-item">
                     <summary>Quin cost té participar al Projecte Landerer III?</summary>
                     <p>
-                        La inscripció i el llançament són <strong>100 % gratuïts</strong>; ADECTE assumeix el cost del globus, l'heli, les assegurances i el rastreig. Cada equip únicament ha de cobrir els materials de construcció de la seva pròpia càpsula i el seu desplaçament fins al punt de llançament.
+                        La inscripció i el llançament són <strong>gratuïts</strong>; ADECTE assumeix el cost del globus, l'heli, les assegurances i el rastreig. Cada equip únicament ha de cobrir els materials de construcció de la seva pròpia càpsula i el seu desplaçament fins al punt de llançament.
                     </p>
                 </details>
 
@@ -1052,9 +1040,9 @@
          ================================================================= -->
     <div class="container cta-wrapper">
         <div class="cta-banner">
-            <h2>Tens una idea per enviar a 30 quilòmetres d'altura?</h2>
+            <h2>Inscripcions obertes fins al 18 de gener</h2>
             <p>
-                Reuneix el teu equip, consulta les bases i envia'ns la teva proposta abans del 18 de gener de 2027. No cal tenir res dissenyat: només una idea clara.
+                Reuneix el teu equip, consulta les bases i envia'ns la vostra proposta. No cal tenir res dissenyat: només una idea clara.
             </p>
             <div class="cta-buttons">
                 <a href="https://forms.gle/gkPiqXFL26LTRbLk9" target="_blank" rel="noopener noreferrer" class="btn-primary">
@@ -1062,9 +1050,6 @@
                 </a>
                 <a href="bases-landerer-iii.pdf" target="_blank" class="btn-secondary">
                     Consulta les bases i guia tècnica (PDF)
-                </a>
-                <a href="https://adecte.cat" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-                    Coneix ADECTE a adecte.cat ↗
                 </a>
             </div>
         </div>
@@ -1112,7 +1097,7 @@
             </div>
 
             <div class="footer-bottom">
-                <span>© 2026 Projecte Aeroespacial Landerer III — ADECTE. Tots els drets reservats.</span>
+                <span>© 2026 ADECTE</span>
                 <span>Ciència ciutadana des de les Terres de l'Ebre</span>
             </div>
         </div>

@@ -9,10 +9,12 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://landerer.adecte.cat/">
     <meta property="og:title" content="Landerer III · Envia el teu experiment a l'estratosfera">
-    <meta property="og:description" content="Convocatòria oberta a tothom: 6 places per a càpsules de fins a 350 g que volaran en un globus sonda el 24 d'abril de 2027. Inscripció gratuïta.">
-    <meta property="og:image" content="https://landerer.adecte.cat/logo-landerer.png">
+    <meta property="og:description" content="Convocatòria oberta a tothom: envia un experiment en un globus sonda el 24 d'abril de 2027. Inscripció gratuïta fins al 18 de gener.">
+    <meta property="og:image" content="https://landerer.adecte.cat/fotos/landerer-ii-inflat.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="674">
     <meta property="og:locale" content="ca_ES">
-    <meta name="twitter:card" content="summary">
+    <meta name="twitter:card" content="summary_large_image">
     
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -147,9 +149,10 @@
             border-radius: 8px;
             font-size: 0.88rem;
             font-weight: 600;
-            color: #FFFFFF;
-            background-color: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.18);
+            white-space: nowrap;
+            color: var(--bg-dark);
+            background-color: var(--accent-yellow);
+            border: 1px solid var(--accent-yellow);
             transition: all 0.2s ease;
         }
 
@@ -220,7 +223,34 @@
             display: flex;
             flex-wrap: wrap;
             gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .termini {
+            display: inline-block;
+            margin-bottom: 1rem;
+            color: var(--accent-yellow);
+            font-weight: 600;
+        }
+
+        .hero-nota {
+            max-width: 600px;
             margin-bottom: 2.25rem;
+            font-size: 0.95rem;
+            color: #CBD5E1;
+        }
+
+        /* Botons d'inscripció quan s'acaba el termini (vegeu l'script del final) */
+        .tancat [data-nomes-obert] {
+            display: none;
+        }
+
+        .tancat [data-inscripcio] {
+            background-color: rgba(255, 255, 255, 0.12);
+            border-color: transparent;
+            color: #E2E8F0;
+            box-shadow: none;
+            pointer-events: none;
         }
 
         .btn-primary {
@@ -376,6 +406,10 @@
         /* =================================================================
            SECCIÓ 3: EL REPTE EN 4 XIFRES
            ================================================================= */
+        .ideas-section {
+            padding-top: 0 !important;
+        }
+
         .specs-band {
             background-color: var(--bg-white);
             border-top: 1px solid var(--border-light);
@@ -598,6 +632,11 @@
             content: "−";
         }
 
+        details.faq-item p a, .step-card p a {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
         details.faq-item p {
             margin-top: 0.85rem;
             padding-top: 0.85rem;
@@ -724,7 +763,7 @@
                 grid-template-columns: 1fr;
                 text-align: center;
             }
-            .hero-subtitle, .hero-actions, .hero-meta {
+            .hero-subtitle, .hero-actions, .hero-nota, .hero-meta {
                 justify-content: center;
                 margin-left: auto;
                 margin-right: auto;
@@ -746,6 +785,9 @@
         @media (max-width: 640px) {
             .nav-links {
                 display: none;
+            }
+            .hero {
+                padding: 2.5rem 0 3.5rem;
             }
             .stats-grid, .steps-grid, .history-grid, .photo-grid {
                 grid-template-columns: 1fr;
@@ -770,14 +812,15 @@
 
             <ul class="nav-links">
                 <li><a href="#projecte">El projecte</a></li>
+                <li><a href="#idees">Idees</a></li>
                 <li><a href="#requisits">El repte</a></li>
                 <li><a href="#trajectoria">Trajectòria</a></li>
                 <li><a href="#calendari">Calendari</a></li>
                 <li><a href="#faq">Dubtes</a></li>
             </ul>
 
-            <a href="https://adecte.cat" target="_blank" rel="noopener noreferrer" class="btn-nav">
-                Web d'ADECTE ↗
+            <a href="https://forms.gle/gkPiqXFL26LTRbLk9" target="_blank" rel="noopener noreferrer" class="btn-nav" data-inscripcio>
+                Inscriu-t'hi
             </a>
         </div>
     </header>
@@ -793,16 +836,22 @@
                     El <strong>Projecte Aeroespacial Landerer III</strong> és obert a tothom per primera vegada. Dissenyeu i construïu una càpsula científica de fins a <strong>350 grams</strong> i la farem volar fins a uns 30 quilòmetres d'altitud penjada d'un globus sonda.
                 </p>
 
+                <p class="termini" data-termini>Inscripcions obertes fins al 18 de gener</p>
+
                 <div class="hero-actions">
                     <!-- Formulari d'inscripció (Google Forms) -->
-                    <a href="https://forms.gle/gkPiqXFL26LTRbLk9" target="_blank" rel="noopener noreferrer" class="btn-primary">
-                        Inscriu-t'hi fins al 18 de gener de 2027
+                    <a href="https://forms.gle/gkPiqXFL26LTRbLk9" target="_blank" rel="noopener noreferrer" class="btn-primary" data-inscripcio>
+                        Inscriu-t'hi fins al 18 de gener
                     </a>
                     <!-- Enllaç directe al PDF de bases -->
                     <a href="bases-landerer-iii.pdf" target="_blank" class="btn-secondary">
                         Descarrega les bases (PDF)
                     </a>
                 </div>
+
+                <p class="hero-nota" data-nomes-obert>
+                    No cal tenir res dissenyat: n'hi ha prou amb una idea aproximada i uns 10 minuts per omplir el formulari.
+                </p>
 
                 <div class="hero-meta">
                     <span>📅 Llançament: <strong>Dissabte 24 d'abril de 2027</strong></span>
@@ -851,6 +900,46 @@
                     <h3>Acompanyament pas a pas</h3>
                     <p>
                         No cal ser enginyer aeroespacial. Posem a la vostra disposició una guia tècnica clara, reunions de seguiment i l'assessorament directe del nostre equip des del primer esbós fins al dia del vol.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         IDEES D'EXPERIMENTS
+         ================================================================= -->
+    <section id="idees" class="section ideas-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Què hi podeu enviar?</h2>
+                <p>
+                    Una pregunta senzilla ja és un bon experiment. Aquí en teniu alguns exemples per començar.
+                </p>
+            </div>
+
+            <div class="cards-3">
+                <article class="feature-card">
+                    <div class="icon-box">🌱</div>
+                    <h3>Sense electrònica</h3>
+                    <p>
+                        Què li passa a un globus inflat, a un aliment o a unes llavors quan pugen a 30 km? Compareu-ho amb una mostra que s'hagi quedat a terra. Ideal per a famílies i grups d'amics.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="icon-box">🌡️</div>
+                    <h3>Amb Arduino i sensors</h3>
+                    <p>
+                        Mesureu com canvien la temperatura, la pressió, la humitat o la radiació UV amb l'altitud, i deseu les dades en una targeta microSD. Encaixa bé amb un projecte de l'ESO o de cicles.
+                    </p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="icon-box">🛰️</div>
+                    <h3>Recerca i prototips</h3>
+                    <p>
+                        Recolliu dades pròpies per a un treball de recerca o una monografia, o proveu una càmera, una antena o un sistema que esteu desenvolupant.
                     </p>
                 </article>
             </div>
@@ -960,7 +1049,7 @@
             <div class="steps-grid">
                 <div class="step-card">
                     <span class="step-num">1</span>
-                    <span class="step-date">Del 9 de desembre al 18 de gener de 2027</span>
+                    <span class="step-date">Fins al 18 de gener de 2027</span>
                     <h3>Inscripció i selecció</h3>
                     <p>Presenta la proposta del teu equip al <a href="https://forms.gle/gkPiqXFL26LTRbLk9" target="_blank" rel="noopener noreferrer">formulari d'inscripció</a>. Valorarem la seguretat, el potencial d'aprenentatge i l'arrelament al territori.</p>
                 </div>
@@ -969,7 +1058,7 @@
                     <span class="step-num">2</span>
                     <span class="step-date">Després de la selecció</span>
                     <h3>Disseny i construcció</h3>
-                    <p>Reunió inicial amb els 6 equips seleccionats i desenvolupament de la càpsula amb el suport tècnic continu dels mentors d'ADECTE.</p>
+                    <p>Reunió inicial amb els equips seleccionats i desenvolupament de la càpsula amb el suport tècnic continu dels mentors d'ADECTE.</p>
                 </div>
 
                 <div class="step-card">
@@ -999,6 +1088,16 @@
             </div>
 
             <div class="faq-list">
+                <details class="faq-item">
+                    <summary>Ens podem inscriure si encara no tenim la idea tancada?</summary>
+                    <p>Sí. Al formulari n'hi ha prou amb una idea aproximada, i els detalls es concreten després amb el nostre suport. Si dubteu entre diverses opcions, escriviu-nos a <a href="mailto:associacioadecte@gmail.com">associacioadecte@gmail.com</a> i en parlem abans del 18 de gener.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Hi poden participar menors d'edat?</summary>
+                    <p>Sí. Si l'equip és seleccionat, els tutors legals hauran de signar una autorització de participació i drets d'imatge. Recomanem equips de fins a sis persones per càpsula.</p>
+                </details>
+
                 <details class="faq-item">
                     <summary>On serà el llançament?</summary>
                     <p>El lloc es decidirà un cop coneguem els equips seleccionats i, segurament, el mateix mes d'abril, en funció de les condicions meteorològiques i de la trajectòria prevista del globus. L'anunciarem amb antelació als equips i a Instagram (@adecte_assoc).</p>
@@ -1040,13 +1139,13 @@
          ================================================================= -->
     <div class="container cta-wrapper">
         <div class="cta-banner">
-            <h2>Inscripcions obertes fins al 18 de gener</h2>
-            <p>
-                Reuneix el teu equip, consulta les bases i envia'ns la vostra proposta. No cal tenir res dissenyat: només una idea clara.
+            <h2 data-termini>Inscripcions obertes fins al 18 de gener</h2>
+            <p data-nomes-obert>
+                Reuneix el teu equip, consulta les bases i envia'ns la vostra proposta. No cal tenir res dissenyat, només una idea aproximada. Si teniu dubtes, escriviu-nos i en parlem.
             </p>
             <div class="cta-buttons">
-                <a href="https://forms.gle/gkPiqXFL26LTRbLk9" target="_blank" rel="noopener noreferrer" class="btn-primary">
-                    Inscriu-t'hi
+                <a href="https://forms.gle/gkPiqXFL26LTRbLk9" target="_blank" rel="noopener noreferrer" class="btn-primary" data-inscripcio>
+                    Inscriu-t'hi fins al 18 de gener
                 </a>
                 <a href="bases-landerer-iii.pdf" target="_blank" class="btn-secondary">
                     Consulta les bases i guia tècnica (PDF)
@@ -1102,6 +1201,32 @@
             </div>
         </div>
     </footer>
+
+    <script>
+        /* Dies que falten per tancar les inscripcions (hora de Catalunya).
+           Si s'allarga el termini, canvieu TANCAMENT i els textos amb la data. */
+        (function () {
+            const TANCAMENT = '2027-01-18'; // últim dia per inscriure's, inclòs
+            const avui = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+            const dies = Math.round((Date.parse(TANCAMENT) - Date.parse(avui)) / 86400000);
+            const textos = document.querySelectorAll('[data-termini]');
+
+            if (dies < 0) {
+                document.documentElement.classList.add('tancat');
+                textos.forEach(function (t) { t.textContent = 'Les inscripcions ja estan tancades'; });
+                document.querySelectorAll('[data-inscripcio]').forEach(function (b) {
+                    b.textContent = b.classList.contains('btn-nav') ? 'Tancades' : 'Inscripcions tancades';
+                });
+                document.querySelectorAll('a[href*="forms.gle"]').forEach(function (a) { a.removeAttribute('href'); });
+                return;
+            }
+
+            const falten = dies === 0 ? 'Avui és l\'últim dia per inscriure-s\'hi'
+                : dies === 1 ? 'Queda 1 dia per inscriure-s\'hi'
+                : 'Queden ' + dies + ' dies per inscriure-s\'hi';
+            textos.forEach(function (t) { t.textContent = falten; });
+        })();
+    </script>
 
 </body>
 </html>
